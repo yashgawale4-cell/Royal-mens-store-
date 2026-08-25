@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>ROYAL MEN'S STORE</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f6f6f6;color:#111;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+:root{
+  --black:#111;
+  --gold:#b8860b;
+  --light:#f5f5f5;
+  --border:#e5e5e5;
+  --green:#16823a;
+}
+
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.97);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.header-inner{
+  max-width:1400px;margin:auto;
+  padding:15px 18px;
+  display:flex;align-items:center;gap:20px;
+}
+.logo{font-weight:900;white-space:nowrap;font-size:21px;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:8px;letter-spacing:3px;color:#777}
+
+.search{
+  flex:1;display:flex;max-width:650px;margin:auto;
+  border:1px solid #ddd;border-radius:50px;overflow:hidden;background:#fff;
+}
+.search input{
+  width:100%;border:0;outline:0;padding:13px 18px;
+}
+.search button{
+  width:52px;border:0;background:#111;color:#fff;
+}
+
+.header-icons{display:flex;gap:14px}
+.icon-btn{
+  position:relative;border:0;background:#f3f3f3;
+  width:43px;height:43px;border-radius:50%;font-size:19px;
+}
+.badge{
+  position:absolute;right:-3px;top:-3px;
+  min-width:18px;height:18px;border-radius:20px;
+  background:#b8860b;color:#fff;font-size:10px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.hero{
+  max-width:1400px;margin:auto;
+  padding:35px 18px 20px;
+}
+.hero-box{
+  min-height:300px;border-radius:28px;
+  background:linear-gradient(120deg,#111,#292929);
+  color:white;padding:45px 30px;
+  display:flex;align-items:center;
+  overflow:hidden;position:relative;
+}
+.hero-box:after{
+  content:"";position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  border:50px solid rgba(184,134,11,.15);
+  right:-80px;top:-70px;
+}
+.hero h1{font-size:clamp(32px,6vw,65px);margin-bottom:10px}
+.hero h1 span{color:#d4a72c}
+.hero p{color:#ddd;max-width:550px;line-height:1.6}
+.hero-buttons{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+.btn{
+  border:0;border-radius:50px;padding:12px 20px;
+  font-weight:700;transition:.2s;
+}
+.btn-black{background:#111;color:#fff}
+.btn-black:hover{transform:translateY(-2px);background:#b8860b}
+.btn-white{background:#fff;color:#111}
+.btn-outline{background:#fff;border:1px solid #111;color:#111}
+.btn-danger{background:#ffe8e8;color:#b00020}
+
+.features{
+  max-width:1400px;margin:10px auto;padding:0 18px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.feature{
+  background:#fff;border:1px solid var(--border);
+  border-radius:18px;padding:18px;text-align:center;
+}
+.feature b{display:block;margin-top:7px}
+.feature small{color:#777}
+
+.section{
+  max-width:1400px;margin:auto;padding:25px 18px;
+}
+.section-title{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-bottom:18px;
+}
+.section-title h2{font-size:25px}
+.categories{
+  display:flex;gap:10px;overflow:auto;padding-bottom:5px;
+}
+.cat{
+  white-space:nowrap;border:1px solid #ddd;
+  background:#fff;border-radius:50px;padding:10px 17px;
+}
+.cat.active,.cat:hover{background:#111;color:#fff}
+
+.deal{
+  background:#111;color:#fff;border-radius:20px;
+  padding:18px;display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+}
+.deal strong{color:#f0bd39;font-size:20px}
+
+.toolbar{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px;
+}
+.sort{
+  border:1px solid #ddd;background:#fff;
+  padding:10px 14px;border-radius:10px;outline:0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:16px;
+}
+.card{
+  background:#fff;border:1px solid #e6e6e6;
+  border-radius:18px;overflow:hidden;
+  position:relative;transition:.25s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+.product-img{
+  width:100%;aspect-ratio:1/1.18;
+  object-fit:cover;background:#eee;display:block;
+}
+.heart{
+  position:absolute;right:10px;top:10px;
+  width:38px;height:38px;border:0;border-radius:50%;
+  background:#fff;font-size:19px;box-shadow:0 3px 10px #0002;
+}
+.discount{
+  position:absolute;left:10px;top:10px;
+  background:#111;color:#fff;border-radius:20px;
+  padding:5px 9px;font-size:11px;font-weight:bold;
+}
+.card-body{padding:12px}
+.card-name{
+  font-weight:700;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.rating{font-size:12px;margin:7px 0;color:#b8860b}
+.price{font-size:18px;font-weight:900}
+.old{font-size:12px;color:#999;margin-left:5px}
+.stock{font-size:11px;color:var(--green);margin-top:5px}
+.card-buttons{display:flex;gap:7px;margin-top:12px}
+.card-buttons button{flex:1;padding:9px 5px;font-size:12px}
+
+.footer{
+  background:#111;color:#fff;margin-top:30px;
+}
+.footer-inner{
+  max-width:1400px;margin:auto;padding:35px 18px;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;
+}
+.footer h3{margin-bottom:12px}
+.footer p,.footer li{color:#bbb;line-height:1.8;font-size:14px}
+.footer ul{list-style:none}
+
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid #ddd;
+  z-index:150;padding:8px;
+  justify-content:space-around;
+}
+.bottom-nav button{
+  border:0;background:none;font-size:11px;
+}
+.bottom-nav span{display:block;font-size:19px}
+
+.whatsapp{
+  position:fixed;right:18px;bottom:22px;z-index:120;
+  width:55px;height:55px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:27px;box-shadow:0 8px 25px #0003;
+}
+
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:#0008;z-index:300;
+  align-items:center;justify-content:center;padding:15px;
+}
+.overlay.show{display:flex}
+.modal{
+  background:#fff;border-radius:25px;
+  max-width:550px;width:100%;max-height:92vh;
+  overflow:auto;padding:22px;
+  animation:pop .2s ease;
+}
+@keyframes pop{
+  from{transform:scale(.9);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.modal-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:18px;
+}
+.close{
+  border:0;background:#eee;width:38px;height:38px;
+  border-radius:50%;
+}
+.modal-product{
+  display:flex;gap:15px;margin-bottom:18px;
+}
+.modal-product img{
+  width:95px;height:110px;object-fit:cover;border-radius:12px;
+}
+.form-group{margin:12px 0}
+.form-group label{
+  display:block;font-weight:700;font-size:13px;margin-bottom:6px;
+}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:12px;border:1px solid #ddd;
+  border-radius:12px;outline:0;
+}
+textarea{min-height:80px;resize:vertical}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size{
+  border:1px solid #ccc;background:#fff;
+  border-radius:10px;padding:9px 15px;
+}
+.size.selected{background:#111;color:#fff}
+.payment{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.payment label{
+  border:1px solid #ddd;border-radius:12px;
+  padding:12px;text-align:center;cursor:pointer;
+}
+.payment input{display:none}
+.payment input:checked+span{
+  font-weight:bold;color:#b8860b;
+}
+.summary{
+  background:#f6f6f6;padding:15px;border-radius:15px;
+  margin:15px 0;line-height:1.9;
+}
+.summary div{display:flex;justify-content:space-between}
+.total{font-size:20px;font-weight:900;border-top:1px solid #ddd;padding-top:8px}
+
+.toast{
+  position:fixed;left:50%;bottom:25px;
+  transform:translate(-50%,120px);
+  background:#111;color:#fff;padding:13px 20px;
+  border-radius:50px;z-index:500;
+  transition:.3s;box-shadow:0 8px 25px #0003;
+}
+.toast.show{transform:translate(-50%,0)}
+
+.empty{
+  grid-column:1/-1;text-align:center;
+  background:#fff;padding:50px;border-radius:20px;color:#777;
+}
+
+@media(max-width:1100px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:800px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .header-inner{padding:10px 12px;gap:8px}
+  .logo{font-size:16px}
+  .search{order:3;flex-basis:100%;max-width:none}
+  .header-icons{margin-left:auto}
+  .hero{padding:18px 12px}
+  .hero-box{min-height:350px;padding:30px 20px}
+  .features{padding:0 12px}
+  .section{padding:20px 12px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card-body{padding:9px}
+  .card-buttons{flex-direction:column}
+  .footer-inner{grid-template-columns:1fr}
+  .bottom-nav{display:flex}
+  .whatsapp{bottom:75px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<div class="header-inner">
+  <div class="logo">
+    ROYAL <span>MEN'S</span> STORE
+    <small>PREMIUM FASHION</small>
+  </div>
+
+  <div class="search">
+    <input id="search" placeholder="Search shirts, jackets, pants...">
+    <button onclick="searchProducts()">⌕</button>
+  </div>
+
+  <div class="header-icons">
+    <button class="icon-btn" onclick="openWishlist()">♡<span class="badge" id="wishCount">0</span></button>
+    <button class="icon-btn" onclick="openCart()">🛒<span class="badge" id="cartCount">0</span></button>
+  </div>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-box">
+<div>
+  <div style="color:#d4a72c;font-weight:bold;letter-spacing:3px">ROYAL COLLECTION</div>
+  <h1>STYLE THAT<br><span>DEFINES YOU.</span></h1>
+  <p>Premium men's fashion with stylish designs, great prices and easy Cash on Delivery.</p>
+  <div class="hero-buttons">
+    <button class="btn btn-white" onclick="document.getElementById('products').scrollIntoView()">SHOP NOW →</button>
+    <button class="btn btn-black" onclick="filterCategory('Top Deals')">🔥 TOP DEALS</button>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="features">
+<div class="feature">🚚<b>Fast Delivery</b><small>Safe doorstep delivery</small></div>
+<div class="feature">💵<b>Cash on Delivery</b><small>Pay when you receive</small></div>
+<div class="feature">🔒<b>Secure Order</b><small>Safe checkout</small></div>
+<div class="feature">↩️<b>Easy Support</b><small>Contact us anytime</small></div>
+</section>
+
+<section class="section">
+<div class="deal">
+<div><strong>🔥 TOP DEAL OF THE DAY</strong><br>Get ₹300–₹500 OFF on selected products</div>
+<button class="btn btn-white" onclick="filterCategory('Top Deals')">VIEW DEALS</button>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="section-title">
+<h2>Shop By Category</h2>
+</div>
+
+<div class="categories">
+<button class="cat active" onclick="filterCategory('All',this)">All</button>
+<button class="cat" onclick="filterCategory('Shirts',this)">Shirts</button>
+<button class="cat" onclick="filterCategory('T-Shirts',this)">T-Shirts</button>
+<button class="cat" onclick="filterCategory('Jackets',this)">Jackets</button>
+<button class="cat" onclick="filterCategory('Pants',this)">Pants</button>
+<button class="cat" onclick="filterCategory('Top Deals',this)">🔥 Top Deals</button>
+</div>
+</section>
+
+<section class="section">
+<div class="toolbar">
+<h2 id="resultTitle">Featured Products</h2>
+<select class="sort" id="sort" onchange="render()">
+<option value="default">Sort Products</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="discount">Best Discount</option>
+</select>
+</div>
+
+<div class="grid" id="grid"></div>
+</section>
+
+<footer class="footer">
+<div class="footer-inner">
+<div>
+<h3>👑 ROYAL MEN'S STORE</h3>
+<p>Premium men's fashion at stylish prices.</p>
+<p>📞 +91 8766701087</p>
+<p>📧 yashgawale4@gmail.com</p>
+</div>
+<div>
+<h3>Shopping</h3>
+<ul>
+<li>New Arrivals</li>
+<li>Top Deals</li>
+<li>Shirts</li>
+<li>Jackets</li>
+<li>Pants</li>
+</ul>
+</div>
+<div>
+<h3>Support</h3>
+<ul>
+<li>Cash on Delivery</li>
+<li>Easy Support</li>
+<li>Order via WhatsApp</li>
+<li>Secure Checkout</li>
+</ul>
+</div>
+</div>
+<div style="text-align:center;padding:15px;border-top:1px solid #333;color:#777">
+© 2026 ROYAL MEN'S STORE
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918766701087" target="_blank">☏</a>
+
+<nav class="bottom-nav">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Home</button>
+<button onclick="document.getElementById('products').scrollIntoView()"><span>🛍️</span>Shop</button>
+<button onclick="openWishlist()"><span>♡</span>Wishlist</button>
+<button onclick="openCart()"><span>🛒</span>Cart</button>
+</nav>
+
+<!-- QUICK VIEW -->
+<div class="overlay" id="quickOverlay">
+<div class="modal">
+<div class="modal-head">
+<h2>Product Details</h2>
+<button class="close" onclick="closeModal('quickOverlay')">×</button>
+</div>
+<div class="modal-product">
+<img id="quickImg">
+<div>
+<h2 id="quickName"></h2>
+<div class="rating">★★★★★ 4.8</div>
+<div class="price" id="quickPrice"></div>
+<p id="quickStock" class="stock"></p>
+</div>
+</div>
+<p style="color:#666;line-height:1.6">
+Premium quality fashion item from Royal Men's Store.
+</p>
+<br>
+<button class="btn btn-black" style="width:100%" onclick="buyCurrent()">BUY NOW</button>
+</div>
+</div>
+
+<!-- CART -->
+<div class="overlay" id="cartOverlay">
+<div class="modal">
+<div class="modal-head">
+<h2>🛒 Your Cart</h2>
+<button class="close" onclick="closeModal('cartOverlay')">×</button>
+</div>
+<div id="cartItems"></div>
+<div class="summary" id="cartSummary"></div>
+<button class="btn btn-black" style="width:100%" onclick="checkoutCart()">PROCEED TO CHECKOUT</button>
+</div>
+</div>
+
+<!-- WISHLIST -->
+<div class="overlay" id="wishOverlay">
+<div class="modal">
+<div class="modal-head">
+<h2>❤️ Wishlist</h2>
+<button class="close" onclick="closeModal('wishOverlay')">×</button>
+</div>
+<div id="wishItems"></div>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="overlay" id="checkoutOverlay">
+<div class="modal">
+<div class="modal-head">
+<h2>🛍️ Checkout</h2>
+<button class="close" onclick="closeModal('checkoutOverlay')">×</button>
+</div>
+
+<div id="checkoutProduct"></div>
+
+<div class="form-group">
+<label>Customer Name *</label>
+<input id="customerName" placeholder="Enter your full name">
+</div>
+
+<div class="form-group">
+<label>Mobile Number *</label>
+<input id="customerMobile" type="tel" maxlength="10" placeholder="10 digit mobile number">
+</div>
+
+<div class="form-group">
+<label>Full Address *</label>
+<textarea id="customerAddress" placeholder="House, area, city, state"></textarea>
+</div>
+
+<div class="form-group">
+<label>Pincode *</label>
+<input id="customerPin" type="tel" maxlength="6" placeholder="6 digit pincode">
+</div>
+
+<div class="form-group">
+<label>Select Size</label>
+<div class="sizes">
+<button class="size" onclick="selectSize(this)">S</button>
+<button class="size" onclick="selectSize(this)">M</button>
+<button class="size selected" onclick="selectSize(this)">L</button>
+<button class="size" onclick="selectSize(this)">XL</button>
+<button class="size" onclick="selectSize(this)">XXL</button>
+</div>
+</div>
+
+<div class="form-group">
+<label>Payment Method</label>
+<div class="payment">
+<label>
+<input type="radio" name="payment" value="Cash on Delivery" checked>
+<span>💵 Cash on Delivery</span>
+</label>
+<label>
+<input type="radio" name="payment" value="Online Payment">
+<span>💳 Online Payment</span>
+</label>
+</div>
+</div>
+
+<div class="form-group">
+<label>Coupon Code</label>
+<div style="display:flex;gap:7px">
+<input id="coupon" placeholder="Try ROYAL300">
+<button class="btn btn-black" onclick="applyCoupon()">APPLY</button>
+</div>
+<small id="couponMsg"></small>
+</div>
+
+<div class="summary" id="checkoutSummary"></div>
+
+<button class="btn btn-black" style="width:100%;font-size:16px" onclick="placeOrder()">
+📱 CONFIRM ORDER ON WHATSAPP
+</button>
+
+<p style="font-size:11px;color:#888;text-align:center;margin-top:10px">
+Your order details will open in WhatsApp for confirmation.
+</p>
+
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================
+   ROYAL MEN'S STORE
+   ========================= */
+
+const images=[
+"https://i.ibb.co/7NZWZcNd/db2f8dfbe9dd406451e7494fb429b5b3.jpg",
+"https://i.ibb.co/Hf52ndn1/dce8255872bed3364014505671b7a7b2.jpg",
+"https://i.ibb.co/4R8TJ5Y6/53fc8cbbeda27dc97918c964376486eb.jpg",
+"https://i.ibb.co/TM7Mjmck/c3c07cc8428db832c04393fba101274e.jpg",
+"https://i.ibb.co/Q7HVcgQ6/2fa4b140f66903742f75d3d51000af42.jpg",
+"https://i.ibb.co/r2kJTS6Y/a87e7503dcccd1283caf852b3d4366cc.jpg",
+"https://i.ibb.co/XxQdmcCn/b25cceb772e9baaac1f14aa368b58103.jpg",
+"https://i.ibb.co/twJW8M40/036866a05efb93ceb7237b2283b2adeb.jpg",
+"https://i.ibb.co/zVwM7Vzf/c3f3e4b0d3d0d6489210b5fae16bd4f4.jpg",
+"https://i.ibb.co/9H7n10yb/d1dfcef82712ea3aeb2a7b43b68cea10.jpg",
+"https://i.ibb.co/84j7K6MK/f88381bc02bc6c7e1e1e5c8288facf48.jpg",
+"https://i.ibb.co/csg0myn/5fb328d312c5e9fa7b63d8ad96a4c335.jpg",
+"https://i.ibb.co/6c4LZcXS/88fb8b1a39795938ccf8a66cb1ec18e5.jpg",
+"https://i.ibb.co/XZqntkcL/89a52a9042141663b4a3a9872aab28b9.jpg",
+"https://i.ibb.co/3yZbYm44/d5b694e49fbe5aba4d729aa1b93732ad.jpg",
+"https://i.ibb.co/zH6Qhf4s/eb37ca4221451389bb18c3eff8880061.jpg",
+"https://i.ibb.co/BRJWsSK/cdc42451e9fab6e008eba4a9595d47fb.jpg",
+"https://i.ibb.co/VhyQTjz/610715f62f2618748a4fd9d23fbd1286.jpg",
+"https://i.ibb.co/GQ4nnZhs/96cec0427213ac9e1e6b7c1476462b58.jpg",
+"https://i.ibb.co/nMxzQyHn/de490593b2c52fd6f19df8b228bb2bc3.jpg",
+"https://i.ibb.co/wZRkrBmD/f8d19b6ce84ed204d55a1eb80d20ee91.jpg",
+"https://i.ibb.co/YBsYhqyK/46bcd48dea7266fe322d55760c076671.jpg",
+"https://i.ibb.co/ZR0snD9N/8abbf0df562a3fb1255d05f2be2daa10.jpg",
+"https://i.ibb.co/j9WnqXmP/257d870e812c1b8156c506898c899b22.jpg",
+"https://i.ibb.co/hxgYXH17/e765961d37da28b939d7ea89d26d946b.jpg",
+"https://i.ibb.co/4g91Kvpp/6622f0a9aeaeb4b6724fa23eb382cfbf.jpg",
+"https://i.ibb.co/20H20Fsn/5b1191aea90e89bdf5c54eb792a453b6.jpg",
+"https://i.ibb.co/20VwRjNh/711f531d5c9849122262969f0ac936ca.jpg",
+"https://i.ibb.co/j9KG4JFf/ab1930fbc0a6b62e789bb5af839c8c94.jpg",
+"https://i.ibb.co/CsvxvR5S/84ffafd3b07453ff509877dfcee756b2.jpg",
+"https://i.ibb.co/whwPq8Cn/6825479343ec5336f06805b504cbf011.jpg",
+"https://i.ibb.co/xKWgC3nJ/b2234d96a1746675a317e6e7f3fa7cd4.jpg",
+"https://i.ibb.co/BVkLwJyw/8483f924dc5a65b065943a45b37ac3b0.jpg",
+"https://i.ibb.co/xtz3033Q/85c5f79cd99211e4410125819c649e6f.jpg",
+"https://i.ibb.co/hGBXMgw/1a618735ee833e1a8441218ceb15232f.jpg",
+"https://i.ibb.co/V0pNYdjz/4e161ef61de4d5d57d0871e4c0408eb7.jpg",
+"https://i.ibb.co/wZRnj8jB/963c48f7f5be5b7cf05df0eedf845cb6.jpg",
+"https://i.ibb.co/prM43J2L/28fbcd6b4f3ea03480b7458b91af8e88.jpg",
+"https://i.ibb.co/LXmbT5nB/f93e40221bffefb94d7b88cd8ad4b9a6.jpg",
+"https://i.ibb.co/ZzNfFMH7/ddde149b1134c4387cd174a99b8d2e31.jpg"
+];
+
+const names=[
+"Royal Classic Oxford","Premium Slim Shirt","Royal Polo T-Shirt",
+"Casual Hawaiian Shirt","Denim Jacket","Royal Bomber Jacket",
+"Premium Cotton Blazer","Linen Premium Shirt","Royal Silk Style Shirt",
+"Classic Cargo Pants","Royal Chino Pants","Comfort Track Pants",
+"Premium Hoodie","V-Neck Sweater","Royal Cardigan","Classic Turtleneck",
+"Premium Polo Shirt","Royal Casual Shirt","Executive Formal Shirt",
+"Printed Premium Tee","Royal Solid Tee","Striped Fashion Shirt",
+"Classic Checks Shirt","Sherpa Jacket","Royal Windbreaker",
+"Premium Puffer Jacket","Classic Bomber","Denim Fashion Jacket",
+"Corduroy Shirt","Royal Velvet Blazer","Cotton Sweater",
+"Knit Pullover","Premium Tank Top","Muscle Fit Tee","Henley Shirt",
+"Flannel Premium Shirt","Plaid Fashion Shirt","Royal Rugby Shirt",
+"Quarter Zip Premium","Full Zip Jacket"
+];
+
+const categories=[
+"Shirts","Shirts","T-Shirts","Shirts","Jackets","Jackets",
+"Shirts","Shirts","Shirts","Pants","Pants","Pants",
+"Jackets","Shirts","Shirts","Shirts","T-Shirts","Shirts",
+"Shirts","T-Shirts","T-Shirts","Shirts","Shirts","Jackets",
+"Jackets","Jackets","Jackets","Jackets","Shirts","Jackets",
+"Shirts","Shirts","T-Shirts","T-Shirts","Shirts","Shirts",
+"Shirts","T-Shirts","Jackets","Jackets"
+];
+
+const products=images.map((img,i)=>{
+  const original=[999,1199,899,1299,1999,2499,2299,1499,1599,1799][i%10];
+  const discount=300+(i%3)*100;
+  return {
+    id:i,img,name:names[i],category:categories[i],
+    original,discount,price:original-discount,
+    rating:(4.5+(i%5)*.1).toFixed(1),
+    stock:3+(i%8)
+  };
+});
+
+let cart=JSON.parse(localStorage.getItem("royal_cart_v2")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("royal_wish_v2")||"[]");
+let currentFilter="All";
+let currentProduct=null;
+let selectedSize="L";
+let couponDiscount=0;
+
+function money(n){
+  return "₹"+Number(n).toLocaleString("en-IN");
+}
+
+function save(){
+  localStorage.setItem("royal_cart_v2",JSON.stringify(cart));
+  localStorage.setItem("royal_wish_v2",JSON.stringify(wishlist));
+  updateBadges();
+}
+
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+function updateBadges(){
+  document.getElementById("cartCount").textContent=
+    cart.reduce((a,x)=>a+x.qty,0);
+  document.getElementById("wishCount").textContent=wishlist.length;
+}
+
+function render(){
+  const grid=document.getElementById("grid");
+  let q=document.getElementById("search").value.toLowerCase().trim();
+
+  let list=products.filter(p=>{
+    const search=p.name.toLowerCase().includes(q);
+    const category=currentFilter==="All" ||
+      (currentFilter==="Top Deals"?p.discount>=400:p.category===currentFilter);
+    return search&&category;
+  });
+
+  const sort=document.getElementById("sort").value;
+  if(sort==="low")list.sort((a,b)=>a.price-b.price);
+  if(sort==="high")list.sort((a,b)=>b.price-a.price);
+  if(sort==="discount")list.sort((a,b)=>b.discount-a.discount);
+
+  document.getElementById("resultTitle").textContent=
+    q?`Search Results (${list.length})`:
+    currentFilter==="All"?"Featured Products":currentFilter;
+
+  if(!list.length){
+    grid.innerHTML=`<div class="empty">
+      <div style="font-size:45px">🔎</div>
+      <h3>No products found</h3>
+      <p>Try another search or category.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML=list.map(p=>{
+    const wished=wishlist.includes(p.id);
+    const inCart=cart.find(x=>x.id===p.id);
+    return `
+    <article class="card">
+      <div>
+        <span class="discount">₹${p.discount} OFF</span>
+        <button class="heart" onclick="toggleWish(${p.id})">
+          ${wished?"❤️":"♡"}
+        </button>
+        <img class="product-img" src="${p.img}" loading="lazy"
+          onclick="quickView(${p.id})"
+          onerror="this.style.background='#eee';this.alt='Image unavailable'">
+      </div>
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="rating">★★★★★ ${p.rating}</div>
+        <div class="price">${money(p.price)}
+          <s class="old">${money(p.original)}</s>
+        </div>
+        <div class="stock">● ${p.stock} left in stock</div>
+        <div class="card-buttons">
+          <button class="btn btn-outline" onclick="addCart(${p.id})">
+            ${inCart?"✓ Added":"🛒 Cart"}
+          </button>
+          <button class="btn btn-black" onclick="buyNow(${p.id})">
+            BUY
+          </button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function searchProducts(){
+  render();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+function filterCategory(cat,el){
+  currentFilter=cat;
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+  if(el)el.classList.add("active");
+  render();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleWish(id){
+  if(wishlist.includes(id)){
+    wishlist=wishlist.filter(x=>x!==id);
+    toast("Removed from wishlist");
+  }else{
+    wishlist.push(id);
+    toast("❤️ Added to wishlist");
+  }
+  save();render();
+}
+
+function addCart(id){
+  const item=cart.find(x=>x.id===id);
+  if(item)item.qty++;
+  else cart.push({id,qty:1});
+  save();render();
+  toast("🛒 Added to cart");
+}
+
+function removeCart(id){
+  cart=cart.filter(x=>x.id!==id);
+  save();openCart();
+}
+
+function changeQty(id,change){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=change;
+  if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+  save();openCart();
+}
+
+function cartTotal(){
+  return cart.reduce((sum,item)=>{
+    const p=products.find(x=>x.id===item.id);
+    return sum+(p?p.price*item.qty:0);
+  },0);
+}
+
+function openCart(){
+  document.getElementById("cartOverlay").classList.add("show");
+  const box=document.getElementById("cartItems");
+
+  if(!cart.length){
+    box.innerHTML=`<div class="empty">
+      <div style="font-size:50px">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Add something royal to your cart.</p>
+    </div>`;
+    document.getElementById("cartSummary").innerHTML="";
+    return;
+  }
+
+  box.innerHTML=cart.map(item=>{
+    const p=products.find(x=>x.id===item.id);
+    return `
+    <div style="display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee">
+      <img src="${p.img}" style="width:70px;height:80px;object-fit:cover;border-radius:10px">
+      <div style="flex:1">
+        <b>${p.name}</b>
+        <div>${money(p.price)}</div>
+        <div style="display:flex;align-items:center;gap:7px;margin-top:7px">
+          <button class="btn btn-outline" onclick="changeQty(${p.id},-1)">−</button>
+          <b>${item.qty}</b>
+          <button class="btn btn-outline" onclick="changeQty(${p.id},1)">+</button>
+          <button class="btn btn-danger" onclick="removeCart(${p.id})">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("cartSummary").innerHTML=`
+    <div><span>Items</span><b>${cart.reduce((a,x)=>a+x.qty,0)}</b></div>
+    <div><span>Subtotal</span><b>${money(cartTotal())}</b></div>
+    <div><span>Delivery</span><b>${cartTotal()>=999?"FREE":"₹49"}</b></div>
+    <div class="total"><span>Total</span>
+      <b>${money(cartTotal()+(cartTotal()>=999?0:49))}</b>
+    </div>`;
+}
+
+function openWishlist(){
+  document.getElementById("wishOverlay").classList.add("show");
+  const box=document.getElementById("wishItems");
+
+  if(!wishlist.length){
+    box.innerHTML=`<div class="empty">
+      <div style="font-size:50px">♡</div>
+      <h3>Wishlist is empty</h3>
+      <p>Tap ♡ on a product to save it.</p>
+    </div>`;
+    return;
+  }
+
+  box.innerHTML=wishlist.map(id=>{
+    const p=products.find(x=>x.id===id);
+    return `
+    <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee">
+      <img src="${p.img}" style="width:75px;height:85px;object-fit:cover;border-radius:10px">
+      <div style="flex:1">
+        <b>${p.name}</b>
+        <div>${money(p.price)}</div>
+        <button class="btn btn-black" style="margin-top:8px"
+          onclick="buyNow(${p.id});closeModal('wishOverlay')">BUY NOW</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function quickView(id){
+  const p=products.find(x=>x.id===id);
+  currentProduct=p;
+  document.getElementById("quickImg").src=p.img;
+  document.getElementById("quickName").textContent=p.name;
+  document.getElementById("quickPrice").textContent=money(p.price);
+  document.getElementById("quickStock").textContent=
+    "● "+p.stock+" pieces available";
+  document.getElementById("quickOverlay").classList.add("show");
+}
+
+function buyCurrent(){
+  closeModal("quickOverlay");
+  buyNow(currentProduct.id);
+}
+
+function buyNow(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  currentProduct=p;
+  couponDiscount=0;
+  document.getElementById("coupon").value="";
+  document.getElementById("couponMsg").textContent="";
+  document.getElementById("checkoutOverlay").classList.add("show");
+  renderCheckout();
+}
+
+function checkoutCart(){
+  if(!cart.length){
+    toast("Cart is empty");
+    return;
+  }
+  currentProduct=null;
+  couponDiscount=0;
+  document.getElementById("checkoutOverlay").classList.add("show");
+  renderCheckout();
+}
+
+function renderCheckout(){
+  const box=document.getElementById("checkoutProduct");
+
+  if(currentProduct){
+    box.innerHTML=`
+    <div class="modal-product">
+      <img src="${currentProduct.img}">
+      <div>
+        <b>${currentProduct.name}</b>
+        <div class="rating">★★★★★ ${currentProduct.rating}</div>
+        <div class="price">${money(currentProduct.price)}</div>
+      </div>
+    </div>`;
+  }else{
+    box.innerHTML=`<div class="summary">
+      <b>🛒 ${cart.length} products in your order</b>
+    </div>`;
+  }
+
+  renderCheckoutSummary();
+}
+
+function selectSize(btn){
+  document.querySelectorAll(".size").forEach(x=>x.classList.remove("selected"));
+  btn.classList.add("selected");
+  selectedSize=btn.textContent;
+}
+
+function applyCoupon(){
+  const code=document.getElementById("coupon").value.trim().toUpperCase();
+  if(code==="ROYAL300"){
+    couponDiscount=300;
+    document.getElementById("couponMsg").textContent="✅ ₹300 coupon applied!";
+    document.getElementById("couponMsg").style.color="green";
+  }else if(code==="ROYAL500"){
+    couponDiscount=500;
+    document.getElementById("couponMsg").textContent="✅ ₹500 coupon applied!";
+    document.getElementById("couponMsg").style.color="green";
+  }else{
+    couponDiscount=0;
+    document.getElementById("couponMsg").textContent="❌ Invalid coupon";
+    document.getElementById("couponMsg").style.color="red";
+  }
+  renderCheckoutSummary();
+}
+
+function checkoutSubtotal(){
+  if(currentProduct)return currentProduct.price;
+  return cartTotal();
+}
+
+function renderCheckoutSummary(){
+  let subtotal=checkoutSubtotal();
+  let delivery=subtotal>=999?0:49;
+  let total=Math.max(0,subtotal+delivery-couponDiscount);
+
+  document.getElementById("checkoutSummary").innerHTML=`
+    <div><span>Subtotal</span><b>${money(subtotal)}</b></div>
+    <div><span>Discount</span><b>− ${money(couponDiscount)}</b></div>
+    <div><span>Delivery</span><b>${delivery?"₹49":"FREE"}</b></div>
+    <div class="total"><span>Grand Total</span><b>${money(total)}</b></div>`;
+}
+
+function placeOrder(){
+  const name=document.getElementById("customerName").value.trim();
+  const mobile=document.getElementById("customerMobile").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+  const pin=document.getElementById("customerPin").value.trim();
+
+  if(name.length<2){
+    toast("Please enter your name");return;
+  }
+  if(!/^[6-9]\d{9}$/.test(mobile)){
+    toast("Enter a valid 10-digit mobile number");return;
+  }
+  if(address.length<8){
+    toast("Please enter complete address");return;
+  }
+  if(!/^\d{6}$/.test(pin)){
+    toast("Enter valid 6-digit pincode");return;
+  }
+
+  const payment=document.querySelector('input[name="payment"]:checked').value;
+  const subtotal=checkoutSubtotal();
+  const delivery=subtotal>=999?0:49;
+  const total=Math.max(0,subtotal+delivery-couponDiscount);
+
+  const orderId="RMS"+Date.now().toString().slice(-8);
+
+  let productText="";
+
+  if(currentProduct){
+    productText=
+      `• ${currentProduct.name} | Qty: 1 | Size: ${selectedSize} | ${money(currentProduct.price)}`;
+  }else{
+    productText=cart.map(item=>{
+      const p=products.find(x=>x.id===item.id);
+      return `• ${p.name} | Qty: ${item.qty} | Size: ${selectedSize} | ${money(p.price*item.qty)}`;
+    }).join("\n");
+  }
+
+  const message=
+`👑 *ROYAL MEN'S STORE - NEW ORDER*
+
+🧾 *Order ID:* ${orderId}
+
+📦 *PRODUCTS:*
+${productText}
+
+💰 Subtotal: ${money(subtotal)}
+🏷️ Discount: ${money(couponDiscount)}
+🚚 Delivery: ${delivery?"₹49":"FREE"}
+💵 *TOTAL: ${money(total)}*
+
+👤 *CUSTOMER*
+Name: ${name}
+Mobile: ${mobile}
+Size: ${selectedSize}
+Address: ${address}
+Pincode: ${pin}
+
+💳 Payment: ${payment}
+
+Please confirm my order.`;
+
+  /*
+    IMPORTANT:
+    We use https://wa.me instead of whatsapp://
+    so Android browsers do not show
+    ERR_UNKNOWN_URL_SCHEME.
+  */
+  const url="https://wa.me/918766701087?text="+encodeURIComponent(message);
+
+  cart=[];
+  save();
+
+  closeModal("checkoutOverlay");
+
+  toast("✅ Order ready! Opening WhatsApp...");
+
+  setTimeout(()=>{
+    window.location.href=url;
+  },500);
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".overlay").forEach(o=>{
+  o.addEventListener("click",e=>{
+    if(e.target===o)o.classList.remove("show");
+  });
+});
+
+updateBadges();
+render();
+</script>
+
+</body>
+</html>
